@@ -292,7 +292,9 @@ func TestPickVersion(t *testing.T) {
 // TestSameCommitTagSelection runs InitChangelog end to end. Tag iteration
 // order is a map range in the in-memory store, so the exact order is not
 // controlled here; TestPickVersion covers both argument orders
-// deterministically. Every case below fails on a precedence-only rule.
+// deterministically. The later patch/minor/major prerelease cases fail on a
+// precedence-only rule; the same-core, multiple-stable and prerelease-only
+// cases pass with either rule and pin down the rest of the selection policy.
 func TestSameCommitTagSelection(t *testing.T) {
 	cases := []struct {
 		name      string
